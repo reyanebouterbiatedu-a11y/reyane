@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Paiement – CultureRadar{% endblock %}
+{% block content %}
+  <h1>Paiement</h1>
+  <div class="card form-card">
+    <p><strong>{{ event.title }}</strong> – {{ qty }} billet(s) × {{ '%.2f €'|format(event.price or 0) }} = <strong>{{ '%.2f €'|format(total) }}</strong></p>
+    {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+    <form method="post" class="grid" style="grid-template-columns:1fr 1fr;">
+      <div>
+        <label>Nom sur la carte</label>
+        <input name="name" required>
+      </div>
+      <div>
+        <label>Numéro de carte</label>
+        <input name="card" inputmode="numeric" pattern="[0-9 ]{12,19}" placeholder="4242 4242 4242 4242" required>
+      </div>
+      <div>
+        <label>Expiration (MM/AA)</label>
+        <input name="exp" placeholder="12/29" required>
+      </div>
+      <div>
+        <label>CVC</label>
+        <input name="cvc" inputmode="numeric" pattern="[0-9]{3,4}" placeholder="123" required>
+      </div>
+      <div class="actions">
+        <button class="btn">Payer {{ '%.2f €'|format(total) }}</button>
+        <a class="btn secondary" href="{{ url_for('events', id=event.id) }}">Annuler</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

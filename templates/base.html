@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CultureRadar{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='components.css') }}">
+  {% block extra_head %}{% endblock %}
+  {% include 'partials/gtm.html' %}
+</head>
+<body>
+  <nav class="nav">
+    <div class="container inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="CultureRadar Logo" class="logo">
+        <span>CultureRadar</span>
+      </a>
+      <div class="links">
+        <a href="{{ url_for('events') }}">Événements</a>
+        <a href="{{ url_for('map_view') }}">Carte</a>
+        <a href="{{ url_for('pricing') }}">Abonnement</a>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('profile') }}">Mon espace</a>
+          {% if current_user.role == 'ORG' %}<a href="{{ url_for('b2b') }}">Espace Pro</a>{% endif %}
+          {% if current_user.role == 'ADMIN' %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}
+          <a href="{{ url_for('logout') }}">Se déconnecter</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Connexion</a>
+          <a href="{{ url_for('register') }}">Créer un compte</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  <div class="container">{% block content %}{% endblock %}</div>
+  <footer>
+    <div class="footer-brand">
+      <img src="{{ url_for('static', filename='logo.svg') }}" alt="CultureRadar Logo" class="logo">
+      <span>CultureRadar</span>
+    </div>
+    <p>© CultureRadar • Projet étudiant</p>
+  </footer>
+  {% block extra_js %}{% endblock %}
+  <div class="toasts" id="toasts"></div>
+  <script>
+    (function(){
+      const onIntersect = (entries, obs) => entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('revealed'); obs.unobserve(e.target); } });
+      const obs = new IntersectionObserver(onIntersect, {threshold: .1});
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+      window.showToast = (msg, type='info') => {
+        const c = document.getElementById('toasts');
+        const d = document.createElement('div');
+        d.className = `toast ${type}`;
+        d.textContent = msg;
+        c.appendChild(d);
+        setTimeout(() => d.remove(), 3000);
+      };
+    })();
+  </script>
+</body>
+</html>

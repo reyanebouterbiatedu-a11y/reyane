@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Abonnement – CultureRadar{% endblock %}
+{% block content %}
+  <h1>Abonnement</h1>
+  <div class="grid">
+    {% for p in plans %}
+    <div class="card reveal">
+      <h2>{{ p.name }}</h2>
+      <p class="muted">{{ '%.2f € / mois'|format(p.price) if p.price else '0 € / mois' }}</p>
+      <ul>
+        {% for f in p.features %}
+          <li>• {{ f }}</li>
+        {% endfor %}
+      </ul>
+      <form method="post" action="{{ url_for('subscribe', plan=p.code) }}" class="actions">
+        <button class="btn">Choisir {{ p.name }}</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+{% endblock %}
+
+

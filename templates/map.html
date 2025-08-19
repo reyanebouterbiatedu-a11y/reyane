@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Carte – CultureRadar{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    #map { height: 70vh; border-radius: 16px; border:1px solid var(--border); box-shadow: var(--shadow); }
+    #map-loader { display:flex; align-items:center; justify-content:center; height: 70vh; }
+  </style>
+{% endblock %}
+{% block content %}
+  <h1>Carte des événements</h1>
+  <div id="map-loader" class="card"><div class="skeleton" style="width:80%; height:24px"></div></div>
+  <div id="map" class="card" style="padding:0; display:none;"></div>
+{% endblock %}
+{% block extra_js %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    (function(){
+      const map = L.map('map');
+      const tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+
+      fetch('{{ url_for('api_events_geo') }}')
+        .then(r => r.json())
+        .then(({events}) => {
+          document.getElementById('map-loader').style.display = 'none';
+          document.getElementById('map').style.display = '';
+          if(!events || events.length === 0){
+            map.setView([48.8566, 2.3522], 5);
+            return;
+          }
+          const group = L.featureGroup();
+          events.forEach(ev => {
+            const m = L.marker([ev.lat, ev.lon]);
+            const date = new Date(ev.startsAt);
+            const price = (ev.price || 0) === 0 ? 'Gratuit' : `${ev.price.toFixed(2)} €`;
+            m.bindPopup(`
+              <div style="min-width:220px">
+                <strong>${ev.title}</strong><br/>
+                <span class="muted">${ev.category} • ${date.toLocaleDateString('fr-FR')} ${date.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})}</span><br/>
+                ${ev.venue} — ${ev.city}<br/>
+                <a class="btn secondary" href="${ev.url}">Voir</a>
+              </div>
+            `);
+            m.addTo(group);
+          });
+          group.addTo(map);
+          map.fitBounds(group.getBounds().pad(0.2));
+        })
+        .catch(() => {
+          document.getElementById('map-loader').style.display = 'none';
+          document.getElementById('map').style.display = '';
+          map.setView([48.8566, 2.3522], 5);
+        });
+    })();
+  </script>
+{% endblock %}
+

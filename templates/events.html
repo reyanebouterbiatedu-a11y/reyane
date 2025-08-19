@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}Événements – CultureRadar{% endblock %}
+{% block content %}
+  {% if event %}
+    <div class="card reveal">
+      <div class="card-media"><img src="{{ event_image(event.category, event.title) }}" alt="{{ event.category }}"></div>
+      <div class="badge {% if event.venue.independent %}cr{% endif %}">
+        {% if event.venue.independent %}Badge CultureRadar{% else %}Officiel{% endif %}
+      </div>
+      <h1>{{ event.title }}</h1>
+      <p>{{ event.category }} • {{ event.startsAt.strftime('%d/%m/%Y %H:%M') }} — {{ event.venue.name }} ({{ event.venue.city }})</p>
+      <p>Prix : {{ '{:.2f} €'.format(event.price) }}</p>
+      {% if event.promo %}<div class="badge promo">Promo</div>{% endif %}
+      <div id="weather" class="weather" data-city="{{ event.venue.city }}">
+        {% if weather %}
+        <div class="weather-chip">
+          <span class="icon">{{ weather.icon }}</span>
+          <span>{{ weather.label }}</span>
+          {% if weather.temperature is not none %}
+          <span class="muted">• {{ '%.0f'|format(weather.temperature) }}°C</span>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% if transit %}
+      <div class="spacer-sm"></div>
+      <div class="badge"><span>{{ transit.icon }}</span> {{ transit.label }}</div>
+      {% endif %}
+      <div class="card reveal">
+        <h3>Réserver</h3>
+        <form method="post" action="{{ url_for('book', event_id=event.id) }}" class="grid" style="grid-template-columns:1fr 2fr;align-items:end;">
+          <div>
+            <label>Quantité</label>
+            <input type="number" name="qty" min="1" value="1">
+          </div>
+          <div class="actions">
+            <button class="btn">Réserver</button>
+          </div>
+        </form>
+      </div>
+      <div class="actions" style="margin-top:.5rem;">
+        <form method="post" action="{{ url_for('wishlist', event_id=event.id) }}">
+          <button class="btn secondary">Ajouter à ma wishlist</button>
+        </form>
+      </div>
+      <div class="spacer-md"></div>
+      <div class="card">
+        <h3>Avis</h3>
+        <form method="post" action="{{ url_for('review', event_id=event.id) }}" class="grid" style="grid-template-columns:1fr 3fr;align-items:end;">
+          <div>
+            <label>Note (1-5)</label>
+            <select name="rating">
+              {% for i in range(1,6) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}
+            </select>
+          </div>
+          <div>
+            <label>Commentaire</label>
+            <input name="comment" placeholder="Votre avis (facultatif)">
+          </div>
+          <div class="actions">
+            <button class="btn">Publier</button>
+          </div>
+        </form>
+        <div class="spacer-sm"></div>
+        <div>
+          {% for r in reviews %}
+            <div class="card" style="margin:.5rem 0;">
+              <strong>{{ r.rating }}/5</strong>
+              <div class="muted">le {{ r.createdAt.strftime('%d/%m/%Y %H:%M') }}</div>
+              {% if r.comment %}<div>{{ r.comment }}</div>{% endif %}
+            </div>
+          {% else %}
+            <div class="muted">Aucun avis pour le moment.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <h1>Liste des événements</h1>
+    <div class="grid">
+      {% for e in events %}
+      <div class="card reveal">
+        <div class="card-media"><img src="{{ event_image(e.category, e.title) }}" alt="{{ e.category }}"></div>
+        <div class="badge {% if e.venue.independent %}cr{% endif %}">
+          {% if e.venue.independent %}Badge CultureRadar{% else %}Officiel{% endif %}
+        </div>
+        <h3>{{ e.title }}</h3>
+        <p>{{ e.venue.name if e.venue else '' }} — {{ e.venue.city if e.venue else '' }}</p>
+        <p><strong>{{ e.category }}</strong> • {{ e.startsAt.strftime('%d/%m/%Y %H:%M') }}</p>
+        {% if e.promo %}<div class="badge promo">Promo</div>{% endif %}
+        <a class="btn" href="{{ url_for('events', id=e.id) }}">Détails</a>
+      </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% block extra_js %}
+  <script>
+    (function(){
+      const el = document.getElementById('weather');
+      if(!el) return;
+      const hasChip = el.querySelector('.weather-chip');
+      if(hasChip) return; // already rendered by server
+      // Skeleton while loading
+      el.innerHTML = '<div class="weather-chip skeleton" style="width:180px;height:28px"></div>';
+      const city = el.getAttribute('data-city');
+      if(!city) return;
+      fetch(`{{ url_for('api_weather') }}?city=`+encodeURIComponent(city))
+        .then(r => r.status === 204 ? null : r.json())
+        .then(data => {
+          if(!data) { el.innerHTML = '<div class="muted">Météo indisponible</div>'; return; }
+          el.innerHTML = `
+            <div class="weather-chip">
+              <span class="icon">${data.icon || '⛅'}</span>
+              <span>${data.label || ''}</span>
+              ${typeof data.temperature === 'number' ? `<span class=\"muted\">• ${Math.round(data.temperature)}°C</span>` : ''}
+            </div>
+          `;
+        })
+        .catch(()=>{ el.innerHTML = '<div class="muted">Météo indisponible</div>'; });
+    })();
+  </script>
+  {% endblock %}
+{% endblock %}

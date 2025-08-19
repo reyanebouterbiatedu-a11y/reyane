@@ -1,0 +1,29 @@
+NOM DU PROJET : CultureRadar
+DATE DE LIVRAISON : 2025-08-18
+
+[PRODUCTION]
+URL publique : <à compléter>
+URL back-office / admin : <à compléter>
+Login admin : <email>
+Mot de passe : <transmis séparément>
+
+[HÉBERGEMENT]
+Fournisseur : <OVH / Infomaniak / Render / Railway>
+Espace client (URL) : <...>
+Identifiant : <...>
+
+[SERVEUR / DEPLOIEMENT]
+SSH : host=<...> port=<22> user=<...>
+Répertoire de déploiement : <...>
+
+[BASE DE DONNÉES]
+Type : SQLite par défaut (cultureradar.db) / Postgres en prod
+URL : sqlite:///cultureradar.db
+
+[DNS / DOMAINE]
+Registrar : <...>
+Panel DNS : <URL>
+
+[SERVICES TIERS]
+Analytics : Google Tag Manager (ID: <...>)
+Paiement promo : Stripe (à brancher)

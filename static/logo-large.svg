@@ -1,0 +1,60 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle with gradient -->
+  <defs>
+    <linearGradient id="logoLargeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4338ca;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentLargeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4af37;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#b8860b;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Main circle background with glow -->
+  <circle cx="60" cy="60" r="55" fill="url(#logoLargeGradient)" stroke="white" stroke-width="3" opacity="0.95" filter="url(#glow)"/>
+  
+  <!-- Compass/Radar lines -->
+  <path d="M60 15 L60 105 M15 60 L105 60" stroke="white" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Cultural elements: theater masks -->
+  <g transform="translate(30, 30)">
+    <!-- Left mask -->
+    <path d="M7.5 22.5 Q7.5 7.5 22.5 7.5 Q30 7.5 30 15 Q30 22.5 22.5 22.5 Q15 22.5 7.5 22.5" fill="url(#accentLargeGradient)" opacity="0.9"/>
+    <circle cx="15" cy="15" r="3" fill="white"/>
+    
+    <!-- Right mask -->
+    <path d="M22.5 22.5 Q30 22.5 30 15 Q30 7.5 22.5 7.5 Q15 7.5 7.5 22.5" fill="url(#accentLargeGradient)" opacity="0.9"/>
+    <circle cx="22.5" cy="15" r="3" fill="white"/>
+  </g>
+  
+  <!-- Center dot representing radar center -->
+  <circle cx="60" cy="60" r="7" fill="url(#accentLargeGradient)"/>
+  
+  <!-- Radar sweep animation -->
+  <path d="M60 60 L75 45" stroke="url(#accentLargeGradient)" stroke-width="6" opacity="0.8">
+    <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="3s" repeatCount="indefinite"/>
+  </path>
+  
+  <!-- Additional cultural symbols around the circle -->
+  <g opacity="0.6">
+    <!-- Music note -->
+    <circle cx="85" cy="35" r="8" fill="url(#accentLargeGradient)"/>
+    <path d="M85 27 L85 35 L93 35" stroke="white" stroke-width="2" fill="none"/>
+    
+    <!-- Paint brush -->
+    <path d="M25 85 L35 75 L40 80 L30 90 Z" fill="url(#accentLargeGradient)"/>
+    <circle cx="27" cy="87" r="2" fill="white"/>
+    
+    <!-- Camera -->
+    <rect x="75" y="75" width="16" height="12" rx="2" fill="url(#accentLargeGradient)"/>
+    <circle cx="83" cy="81" r="3" fill="white"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Mon espace – CultureRadar{% endblock %}
+{% block content %}
+  <h1>Mon espace</h1>
+  <div class="card">
+    <p><strong>{{ current_user.firstName }} {{ current_user.lastName }}</strong> — {{ current_user.email }}</p>
+    <p>Ville : {{ current_user.city or '—' }}</p>
+    <p>Rôle : {{ current_user.role }}</p>
+    <p>Abonnement : <strong>{{ (subscription.plan if subscription else 'FREE') }}</strong> — <a href="{{ url_for('pricing') }}">Changer</a></p>
+    <h3>Mes réservations</h3>
+    <ul>
+      {% for b in bookings %}
+        <li>{{ b.event.title }} — {{ b.event.startsAt.strftime('%d/%m/%Y') }}</li>
+      {% else %}
+        <li>Aucune réservation</li>
+      {% endfor %}
+    </ul>
+    <h3>Ma wishlist</h3>
+    <ul>
+      {% for w in wishes %}
+        <li>{{ w.event.title }} — {{ w.event.startsAt.strftime('%d/%m/%Y') }}</li>
+      {% else %}
+        <li>Aucun élément dans la wishlist</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

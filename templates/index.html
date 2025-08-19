@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Accueil – CultureRadar{% endblock %}
+{% block content %}
+  <div class="full-bleed hero hero-with-logo">
+    <div class="container">
+      <div class="content">
+        <img src="{{ url_for('static', filename='logo-large.svg') }}" alt="CultureRadar Logo" class="logo-hero">
+        <h1>Recommandations près de chez vous</h1>
+        <p>Découvrez les meilleurs événements culturels dans votre région</p>
+      <form method="get" action="{{ url_for('events') }}" class="card form-card">
+        <div class="grid">
+          <div><label>Ville</label><input name="city" placeholder="Paris, Lyon…" value="{{ city or '' }}"></div>
+          <div><label>Autour de moi</label>
+            <div class="actions">
+              <input name="lat" id="lat" type="hidden"><input name="lon" id="lon" type="hidden">
+              <select name="radius">
+                <option value="">Rayon</option>
+                <option value="5">5 km</option>
+                <option value="10">10 km</option>
+                <option value="25">25 km</option>
+                <option value="50">50 km</option>
+              </select>
+              <button type="button" class="btn secondary" id="btn-geoloc">Me localiser</button>
+            </div>
+          </div>
+          <div><label>Catégorie</label>
+            <select name="category">
+              <option value="">Toutes</option>
+              {% for c in categories %}
+                <option value="{{ c }}" {% if request.args.get('category')==c %}selected{% endif %}>{{ c }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div><label>Accessible PMR</label>
+            <select name="accessible">
+              <option value="">Indifférent</option>
+              <option value="1">Oui</option>
+              <option value="0">Non</option>
+            </select>
+          </div>
+          <div>
+            <label>Dates</label>
+            <div class="grid" style="grid-template-columns:1fr 1fr;">
+              <input type="date" name="from">
+              <input type="date" name="to">
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn">Chercher</button>
+          <a class="btn secondary" id="btn-reco" href="{{ url_for('recommend') }}">Me recommander automatiquement</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% block extra_js %}
+  <script>
+    (function(){
+      const b = document.getElementById('btn-geoloc');
+      if(!b) return;
+      b.addEventListener('click', () => {
+        if(!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition(pos => {
+          document.getElementById('lat').value = pos.coords.latitude.toFixed(6);
+          document.getElementById('lon').value = pos.coords.longitude.toFixed(6);
+        });
+      });
+      const r = document.getElementById('btn-reco');
+      if(r && navigator.geolocation){
+        r.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigator.geolocation.getCurrentPosition(pos => {
+            const url = new URL(r.href, window.location.origin);
+            url.searchParams.set('lat', pos.coords.latitude.toFixed(6));
+            url.searchParams.set('lon', pos.coords.longitude.toFixed(6));
+            window.location.href = url.toString();
+          }, () => {
+            window.location.href = r.href;
+          });
+        });
+      }
+    })();
+  </script>
+  {% endblock %}
+  <div class="reveal">
+    <h2>Événements à l'affiche</h2>
+    <div class="grid">
+      {% for e in sample_events %}
+      <div class="card reveal">
+        <div class="card-media"><img src="{{ event_image(e.category, e.title) }}" alt="{{ e.category }}"></div>
+        <div class="badge {% if e.venue.independent %}cr{% endif %}">
+          {% if e.venue.independent %}Badge CultureRadar{% else %}Officiel{% endif %}
+        </div>
+        <h3>{{ e.title }}</h3>
+        <p>{{ e.venue.name }} — {{ e.venue.city }}</p>
+        <p><strong>{{ e.category }}</strong> • {{ e.startsAt.strftime('%d/%m/%Y %H:%M') }}</p>
+        {% if e.promo %}<div class="badge promo">Promo</div>{% endif %}
+        <a class="btn" href="{{ url_for('events', id=e.id) }}">Voir</a>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="{{ url_for('events') }}">Voir tout</a>
+    </div>
+  </div>
+{% endblock %}

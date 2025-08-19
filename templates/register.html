@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Créer un compte – CultureRadar{% endblock %}
+{% block content %}
+  <h1>Créer un compte</h1>
+  <form method="post" class="card form-card">
+    <div class="grid">
+      <div><label>Prénom</label><input name="firstName" required></div>
+      <div><label>Nom</label><input name="lastName" required></div>
+      <div><label>Email</label><input name="email" type="email" required></div>
+      <div><label>Mot de passe</label><input name="password" type="password" required></div>
+      <div><label>Ville</label><input name="city"></div>
+      <div><label>Rôle</label>
+        <select name="role">
+          <option value="USER">Utilisateur</option>
+          <option value="ORG">Organisateur</option>
+        </select>
+      </div>
+    </div>
+    <h3>Préférences</h3>
+    <div class="grid">
+      {% for c in categories %}
+      <label><input type="checkbox" name="pref_{{ c }}"> {{ c }}</label>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <button class="btn">Créer</button>
+    </div>
+  </form>
+{% endblock %}

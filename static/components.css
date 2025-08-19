@@ -1,0 +1,137 @@
+/* Composants spécifiques CultureRadar */
+
+/* Logo Large pour les pages d'accueil */
+.logo-hero {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 2rem;
+  display: block;
+  filter: drop-shadow(0 4px 16px rgba(139, 92, 246, 0.15));
+  animation: logoFloat 6s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Section Hero avec logo */
+.hero-with-logo {
+  text-align: center;
+  padding: 4rem 0 3rem;
+  background: radial-gradient(1200px 800px at 50% 0%, rgba(139, 92, 246, 0.04), transparent),
+              linear-gradient(135deg, var(--brand-700) 0%, var(--brand-600) 50%, var(--accent-500) 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-with-logo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  opacity: 0.3;
+}
+
+.hero-with-logo .content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-with-logo h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, white, var(--accent-50));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-with-logo p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Badges de marque */
+.badge-brand {
+  background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
+  color: white;
+  border: none;
+  box-shadow: var(--shadow-md);
+}
+
+.badge-accent {
+  background: linear-gradient(135deg, var(--accent-500), var(--accent-600));
+  color: white;
+  border: none;
+  box-shadow: var(--shadow-md);
+}
+
+/* Cartes avec logo */
+.card-with-logo {
+  text-align: center;
+  padding: 2rem;
+}
+
+.card-with-logo .logo-small {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  opacity: 0.8;
+}
+
+/* Footer avec logo */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.footer-brand .logo {
+  width: 24px;
+  height: 24px;
+  opacity: 0.7;
+}
+
+.footer-brand span {
+  font-weight: 600;
+  color: var(--text-700);
+}
+
+/* Animations de chargement */
+.loading-logo {
+  animation: logoSpin 2s linear infinite;
+}
+
+@keyframes logoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .logo-hero {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-with-logo h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-with-logo p {
+    font-size: 1rem;
+  }
+}

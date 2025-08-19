@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Admin – CultureRadar{% endblock %}
+{% block content %}
+  <h1>Administration</h1>
+  <div class="card">
+    <p>Accéder au <a href="{{ url_for('admin_dashboard') }}">tableau de bord dynamique</a>.</p>
+    <form method="post" action="{{ url_for('generate_report') }}">
+      <div class="actions">
+        <button class="btn">Générer le rapport mensuel</button>
+      </div>
+    </form>
+    <form method="post" action="{{ url_for('admin_import_mock') }}">
+      <div class="actions">
+        <button class="btn secondary">Importer les événements mock (CSV)</button>
+      </div>
+    </form>
+    <form method="post" action="{{ url_for('admin_reimport_mock') }}">
+      <div class="actions">
+        <button class="btn secondary">Réimporter (reset) les événements mock</button>
+      </div>
+    </form>
+    <form method="post" action="{{ url_for('admin_import_openagenda') }}">
+      <div class="actions">
+        <button class="btn secondary">Importer depuis OpenAgenda</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
